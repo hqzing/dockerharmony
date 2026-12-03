@@ -1,25 +1,44 @@
 #!/bin/bash
+# Build curl (static libcurl, dynamic libc/openssl/zlib) for the container image.
+#
+# Usage: ./build-curl.sh <arm64|amd64>
+#
+# The OHOS public SDK and the source tarballs are shared between architectures;
+# only the per-architecture build tree is recreated.
 set -e
 
-WORKDIR=$(pwd)
-BUILD_DIR=${WORKDIR}/.build
+WORKDIR=$(cd "$(dirname "$0")" && pwd)
+cd "${WORKDIR}"
 
-# Setup ohos-sdk
-SDK_ROOT=${BUILD_DIR}/ohos-sdk
-rm -rf ${SDK_ROOT}
-mkdir -p ${SDK_ROOT}
-[ -f ohos-sdk-windows_linux-public.tar.gz ] || \
-    aria2c -s 16 -x 16 -k 1M https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public.tar.gz
-tar -zxf ohos-sdk-windows_linux-public.tar.gz -C ${SDK_ROOT}
-cd ${SDK_ROOT}/ohos-sdk/linux
-unzip -q native-*.zip
-cd - >/dev/null
+ARCH_ARG=${1:-}
+if [ -z "${ARCH_ARG}" ]; then
+    echo "usage: $0 <arm64|amd64>" >&2
+    exit 1
+fi
+source ./common.sh
+source ./arch.sh "${ARCH_ARG}"
+
+BUILD_DIR=${WORKDIR}/.build/${ARCH}
+SDK_ROOT=${WORKDIR}/.build/ohos-sdk
+SDK_TARBALL=${WORKDIR}/ohos-sdk-windows_linux-public.tar.gz
+SDK_URL=https://repo.huaweicloud.com/openharmony/os/${OHOS_VERSION}/ohos-sdk-windows_linux-public.tar.gz
+
+# --- ohos-sdk (shared by both architectures) ---
+if [ ! -x "${SDK_ROOT}/ohos-sdk/linux/native/llvm/bin/${SDK_CLANG}" ]; then
+    rm -rf "${SDK_ROOT}"
+    mkdir -p "${SDK_ROOT}"
+    if [ ! -f "${SDK_TARBALL}" ]; then
+        aria2c -s 16 -x 16 -k 1M -d "${WORKDIR}" -o "$(basename "${SDK_TARBALL}")" "${SDK_URL}"
+    fi
+    tar -zxf "${SDK_TARBALL}" -C "${SDK_ROOT}"
+    ( cd "${SDK_ROOT}/ohos-sdk/linux" && unzip -q native-*.zip )
+fi
 SDK_NATIVE=${SDK_ROOT}/ohos-sdk/linux/native
 
-# Setup env
+# --- toolchain ---
 LLVM_BIN=${SDK_NATIVE}/llvm/bin
-export CC=$LLVM_BIN/aarch64-unknown-linux-ohos-clang
-export CXX=$LLVM_BIN/aarch64-unknown-linux-ohos-clang++
+export CC=$LLVM_BIN/${SDK_CLANG}
+export CXX=$LLVM_BIN/${SDK_CLANG}++
 export LD=$LLVM_BIN/ld.lld
 export AR=$LLVM_BIN/llvm-ar
 export AS=$LLVM_BIN/llvm-as
@@ -29,34 +48,45 @@ export OBJDUMP=$LLVM_BIN/llvm-objdump
 export RANLIB=$LLVM_BIN/llvm-ranlib
 export STRIP=$LLVM_BIN/llvm-strip
 
-OPENSSL_PREFIX=${BUILD_DIR}/openssl-3.0.9-ohos-arm64
-ZLIB_PREFIX=${BUILD_DIR}/zlib-1.3.1-ohos-arm64
-CURL_PREFIX=${WORKDIR}/curl-8.8.0-ohos-arm64
+OPENSSL_PREFIX=${BUILD_DIR}/openssl-3.0.9-ohos-${ARCH}
+ZLIB_PREFIX=${BUILD_DIR}/zlib-1.3.1-ohos-${ARCH}
+CURL_PREFIX=${WORKDIR}/curl-8.8.0-ohos-${ARCH}
 
-# Build openssl
-[ -f openssl-3.0.9.tar.gz ] || curl -fLO https://github.com/openssl/openssl/releases/download/openssl-3.0.9/openssl-3.0.9.tar.gz
-tar -zxf openssl-3.0.9.tar.gz
-cd openssl-3.0.9/
-./Configure --prefix=${OPENSSL_PREFIX} linux-aarch64
+mkdir -p "${BUILD_DIR}"
+
+# --- openssl ---
+if [ ! -f "${WORKDIR}/openssl-3.0.9.tar.gz" ]; then
+    curl -fL -o "${WORKDIR}/openssl-3.0.9.tar.gz" \
+        https://github.com/openssl/openssl/releases/download/openssl-3.0.9/openssl-3.0.9.tar.gz
+fi
+cd "${BUILD_DIR}"
+[ -d openssl-3.0.9 ] || tar -zxf "${WORKDIR}/openssl-3.0.9.tar.gz"
+cd openssl-3.0.9
+./Configure --prefix=${OPENSSL_PREFIX} ${OPENSSL_TARGET}
 make -j$(nproc)
 make install_sw
 cd ..
 
-# Build zlib
-[ -f zlib-1.3.1.tar.gz ] || curl -fLO https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz
-tar -zxf zlib-1.3.1.tar.gz
+# --- zlib ---
+if [ ! -f "${WORKDIR}/zlib-1.3.1.tar.gz" ]; then
+    curl -fL -o "${WORKDIR}/zlib-1.3.1.tar.gz" \
+        https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz
+fi
+[ -d zlib-1.3.1 ] || tar -zxf "${WORKDIR}/zlib-1.3.1.tar.gz"
 cd zlib-1.3.1
 ./configure --prefix=${ZLIB_PREFIX}
 make -j$(nproc)
 make install
 cd ..
 
-# Build curl. Static linking with libcurl but dynamic linking with other libraries(libc, openssl, zlib).
-[ -f curl-8.8.0.tar.gz ] || curl -fLO https://curl.se/download/curl-8.8.0.tar.gz
-tar -zxf curl-8.8.0.tar.gz
-cd curl-8.8.0/
+# --- curl ---
+if [ ! -f "${WORKDIR}/curl-8.8.0.tar.gz" ]; then
+    curl -fL -o "${WORKDIR}/curl-8.8.0.tar.gz" https://curl.se/download/curl-8.8.0.tar.gz
+fi
+[ -d curl-8.8.0 ] || tar -zxf "${WORKDIR}/curl-8.8.0.tar.gz"
+cd curl-8.8.0
 ./configure \
-    --host=aarch64-linux \
+    --host=${CURL_HOST} \
     --prefix=${CURL_PREFIX} \
     --enable-static \
     --disable-shared \
@@ -69,5 +99,7 @@ make -j$(nproc)
 make install
 cd ..
 
-# Clean up intermediate artifacts, keeping the curl build output.
-rm -rf *.tar.gz openssl-3.0.9 zlib-1.3.1 curl-8.8.0 ${BUILD_DIR}
+# Keep the tarballs and the SDK for the other architecture, drop this arch's tree.
+rm -rf "${BUILD_DIR}"
+
+echo "curl ready: ${CURL_PREFIX}/bin/curl"

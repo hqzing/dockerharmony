@@ -15,7 +15,10 @@ zlib-1.3.1/
 
 # Intermediate build artifacts
 .build/
-curl-8.8.0-ohos-arm64/
 
-# Container rootfs assembled by build-rootfs.sh
-rootfs/
+# curl build output
+curl-8.8.0-ohos-*/
+
+# Container rootfs assembled by build-rootfs.sh and its manifest
+rootfs-*/
+rootfs-*.manifest

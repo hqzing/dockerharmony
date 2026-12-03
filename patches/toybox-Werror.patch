@@ -1,0 +1,21 @@
+--- a/third_party/toybox/BUILD.gn
++++ b/third_party/toybox/BUILD.gn
+@@ -734,12 +734,12 @@
+       "-Wno-unused-but-set-variable",
+     ]
+ 
+-    if (!support_jsapi) {
+-      cflags_c += [
+-        "-Wno-unused-function",
+-        "-Wno-misleading-indentation",
+-      ]
+-    }
++    # dockerharmony: these warnings fire for the x86_64 target; keep them
++    # non-fatal so toybox builds for both arm64 and amd64.
++    cflags_c += [
++      "-Wno-unused-function",
++      "-Wno-misleading-indentation",
++    ]
+ 
+     ldflags = [
+       "-pie",

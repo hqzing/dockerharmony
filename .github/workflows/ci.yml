@@ -30,11 +30,8 @@ jobs:
               openssl patchelf pkg-config python-is-python3 ruby scons u-boot-tools \
               unzip zip aria2 cmake autoconf git patch
 
-      - name: Build
-        run: |
-          ./build-components.sh
-          ./build-curl.sh
-          ./build-rootfs.sh
+      - name: Build rootfs
+        run: ./build.sh
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -70,7 +67,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          platforms: linux/arm64
+          platforms: linux/arm64,linux/amd64
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

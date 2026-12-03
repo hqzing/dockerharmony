@@ -1,8 +1,5 @@
-Notices for files contained in the system filesystem image in this directory:
+Notices for software contained in the system filesystem image in this directory:
 ============================================================
-Notices for file(s):
-/bin/sh
-------------------------------------------------------------
 Notices for software(s):
 Software: mksh
 Version: R59c
@@ -66,9 +63,6 @@ mksh is covered by The MirOS Licence:
 
 
 ============================================================
-Notices for file(s):
-/bin/toybox
-------------------------------------------------------------
 Notices for software(s):
 Software: toybox
 Version: 0.8.12
@@ -89,12 +83,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
 ============================================================
-Notices for file(s):
-/etc/ld-musl-aarch64.path
-/lib/ld-musl-aarch64.so.1
-/lib64/chipset-sdk-sp/libc++.so
-/lib64/libc++_shared.so
-------------------------------------------------------------
 Notices for software(s):
 ------------------------------------------------------------
 Copyright (c) 2021 Huawei Device Co., Ltd.
@@ -146,11 +134,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 ============================================================
-Notices for file(s):
-/etc/ld-musl-namespace-aarch64-New.ini
-/etc/ld-musl-namespace-aarch64-flex.ini
-/etc/ld-musl-namespace-aarch64.ini
-------------------------------------------------------------
 Notices for software(s):
 Software: musl
 Version: 1.2.5
@@ -437,9 +420,6 @@ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 ============================================================
-Notices for file(s):
-/lib64/chipset-sdk-sp/libselinux.z.so
-------------------------------------------------------------
 Notices for software(s):
 Software: selinux
 Version: 3.7
@@ -1368,10 +1348,6 @@ either expressed or implied, of Tresys Technology, LLC.
 
 
 ============================================================
-Notices for file(s):
-/lib64/platformsdk/libcrypto_openssl.z.so
-/lib64/platformsdk/libssl_openssl.z.so
-------------------------------------------------------------
 Notices for software(s):
 Software: OpenSSL
 Version: 3.0.9
@@ -1557,9 +1533,6 @@ Path: //third_party/openssl
 
 
 ============================================================
-Notices for file(s):
-/etc/ssl/certs/cacert.pem
-------------------------------------------------------------
 Notices for software(s):
 Mozilla CA Certificate Bundle
 Source: https://curl.se/ca/cacert.pem
@@ -1941,9 +1914,6 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 
 ============================================================
-Notices for file(s):
-/lib64/chipset-sdk-sp/libpcre2.z.so
-------------------------------------------------------------
 Notices for software(s):
 Software: PCRE2
 Version: pcre2-10.46
@@ -2046,9 +2016,6 @@ End
 
 
 ============================================================
-Notices for file(s):
-/lib64/platformsdk/libshared_libz.z.so
-------------------------------------------------------------
 Notices for software(s):
 Software: zlib
 Version: 1.3.1
@@ -2079,9 +2046,6 @@ Copyright notice:
 
 
 ============================================================
-Notices for file(s):
-/bin/curl
-------------------------------------------------------------
 Notices for software(s):
 Software: curl
 Version: 8.8.0
