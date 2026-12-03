@@ -121,6 +121,32 @@ ln -s ../lib "${ROOTFS}/usr/lib"
 ln -s ../lib64 "${ROOTFS}/usr/lib64"
 chmod 700 "${ROOTFS}/root"
 
+# --- project stubs: NDK shims for programs that expect an OpenHarmony device ---
+# These are project code (attributed as internal), compiled with the same
+# toolchain and musl sysroot as the rest of the image so they match its ABI.
+SYSROOT=${OUT_DIR}/obj/third_party/musl
+CLANG=${OHOS_ROOT}/prebuilts/clang/ohos/linux-x86_64/llvm/bin/clang
+STUB_DIR=${WORKDIR}/.build/stubs/${ARCH}
+rm -rf "${STUB_DIR}"
+mkdir -p "${STUB_DIR}" "${ROOTFS}/lib64/ndk"
+
+build_stub() {
+    local source=$1 output=$2
+    "${CLANG}" --target="${TRIPLE}" -shared -fPIC -O2 -Wall \
+        --sysroot="${SYSROOT}" \
+        -I"${SYSROOT}/usr/include/${TRIPLE}" \
+        -L"${SYSROOT}/usr/lib/${TRIPLE}" \
+        "${WORKDIR}/stubs/${source}" -o "${STUB_DIR}/${output}"
+    install_file "${INTERNAL}" "${STUB_DIR}/${output}" "${ROOTFS}/lib64/ndk/"
+}
+
+build_stub time_service.c libtime_service_ndk.so
+build_stub deviceinfo.c libdeviceinfo_ndk.z.so
+
+# On a device the NDK libraries live under /system/lib64/ndk; point /system at
+# the container's /lib64 so programs that dlopen them by absolute path work.
+ln -s /lib64 "${ROOTFS}/system/lib64"
+
 # /etc/passwd and /etc/group are not third-party dependencies.
 echo "root:x:0:0:root:/root:/bin/sh" > "${ROOTFS}/etc/passwd"
 echo "root:x:0:" > "${ROOTFS}/etc/group"
@@ -156,10 +182,21 @@ while read -r component; do
 done < <(cut -f1 "${CLAIMS}" | sort -u)
 
 # Symlinks are not attributed to a component, but they must not be dangling.
-BROKEN_LINKS=$(find "${ROOTFS}" -type l ! -exec test -e {} \; -print)
+# Absolute targets are resolved inside the image, not on the build host.
+BROKEN_LINKS=""
+while IFS= read -r link; do
+    target=$(readlink "${link}")
+    case "${target}" in
+        /*) resolved="${ROOTFS}${target}" ;;
+        *)  resolved="$(dirname "${link}")/${target}" ;;
+    esac
+    if [ ! -e "${resolved}" ]; then
+        BROKEN_LINKS="${BROKEN_LINKS}${link}"$'\n'
+    fi
+done < <(find "${ROOTFS}" -type l)
 if [ -n "${BROKEN_LINKS}" ]; then
     echo "rootfs contains dangling symlinks:" >&2
-    echo "${BROKEN_LINKS}" >&2
+    printf '%s' "${BROKEN_LINKS}" >&2
     exit 1
 fi
 
