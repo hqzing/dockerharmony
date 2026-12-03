@@ -1,8 +1,7 @@
 {
   "name": "@ohos/dockerharmony_x86_64_product",
   "description": "product part definition for the dockerharmony x86_64 container rootfs",
-  "version": "3.0",
-  "license": "Apache License 2.0",
+  "version": "7.0",
   "publishAs": "code-segment",
   "segment": {
     "destPath": "vendor/dockerharmony/dockerharmony_x86_64"
