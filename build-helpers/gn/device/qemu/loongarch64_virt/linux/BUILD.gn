@@ -1,0 +1,2 @@
+group("qemu-loongarch64-linux-group") {
+}

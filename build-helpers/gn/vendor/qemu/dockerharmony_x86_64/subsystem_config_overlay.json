@@ -1,0 +1,10 @@
+{
+  "device_x86_64_virt": {
+    "path": "device/qemu/x86_64_virt",
+    "name": "device_x86_64_virt"
+  },
+  "product_dockerharmony_x86_64": {
+    "path": "vendor/qemu/dockerharmony_x86_64",
+    "name": "product_dockerharmony_x86_64"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "subsystem": "device_loongarch64_virt",
+  "parts": {
+    "qemu_loongarch64_linux_chipset": {
+      "module_list": [
+        "//device/qemu/loongarch64_virt/linux:qemu-loongarch64-linux-group"
+      ]
+    }
+  }
+}

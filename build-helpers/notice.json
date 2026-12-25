@@ -1,0 +1,61 @@
+[
+  {
+    "match": "dockerharmony",
+    "claims": ["dockerharmony"]
+  },
+  {
+    "match": "mksh",
+    "claims": ["mksh"],
+    "versions": {"mksh": "MKSH_VERSION"}
+  },
+  {
+    "match": "toybox",
+    "claims": ["toybox"],
+    "versions": {"toybox": "TOYBOX_VERSION"}
+  },
+  {
+    "match": "musl",
+    "claims": ["musl"],
+    "versions": {"musl": "MUSL_VERSION", "OpenBSD": "OPENBSD_VERSION"}
+  },
+  {
+    "match": "FreeBSD",
+    "claims": ["freebsd"],
+    "versions": {"FreeBSD": "FREEBSD_VERSION"}
+  },
+  {
+    "match": "optimized-routines",
+    "claims": ["optimized-routines"],
+    "arches": ["arm64"],
+    "versions": {"optimized-routines": "OPTIMIZED_ROUTINES_VERSION"}
+  },
+  {
+    "match": "startup_init",
+    "claims": ["startup-init"],
+    "versions": {"startup_init": "STARTUP_INIT_VERSION"}
+  },
+  {
+    "match": "OpenSSL",
+    "claims": ["openssl"],
+    "versions": {"OpenSSL": "OPENSSL_VERSION"}
+  },
+  {
+    "match": "Mozilla CA Certificate Bundle",
+    "claims": ["cacert"]
+  },
+  {
+    "match": "zlib",
+    "claims": ["zlib"],
+    "versions": {"zlib": "ZLIB_VERSION"}
+  },
+  {
+    "match": "curl",
+    "claims": ["curl"],
+    "versions": {"curl": "CURL_VERSION"}
+  },
+  {
+    "match": "LLVM",
+    "claims": ["llvm"],
+    "versions": {"LLVM": "LLVM_VERSION"}
+  }
+]

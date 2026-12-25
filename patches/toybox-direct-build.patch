@@ -1,0 +1,15 @@
+--- a/toys/pending/ipcs.c
++++ b/toys/pending/ipcs.c
+@@ -4,13 +4,8 @@
+  *
+  * see http://pubs.opengroup.org/onlinepubs/9699919799/utilities/ipcs.html
+ 
+-#ifdef TOYBOX_OH_ADAPT
+-//delete 'ipcs -s' fail problem: kernel is not configured for semaphores
+ USE_IPCS(NEWTOY(ipcs, "acptulqmi#", TOYFLAG_USR|TOYFLAG_BIN))
+-#else
+-USE_IPCS(NEWTOY(ipcs, "acptulsqmi#", TOYFLAG_USR|TOYFLAG_BIN))
+-#endif
+ 
+ config IPCS
+   bool "ipcs"

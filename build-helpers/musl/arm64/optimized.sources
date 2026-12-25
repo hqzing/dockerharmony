@@ -1,0 +1,13 @@
+third_party/optimized-routines/string/aarch64/memchr.S
+third_party/optimized-routines/string/aarch64/memcmp.S
+third_party/optimized-routines/string/aarch64/memcpy.S
+third_party/optimized-routines/string/aarch64/memset.S
+third_party/optimized-routines/string/aarch64/stpcpy.S
+third_party/optimized-routines/string/aarch64/strchr.S
+third_party/optimized-routines/string/aarch64/strchrnul.S
+third_party/optimized-routines/string/aarch64/strcmp.S
+third_party/optimized-routines/string/aarch64/strcpy.S
+third_party/optimized-routines/string/aarch64/strlen.S
+third_party/optimized-routines/string/aarch64/strncmp.S
+third_party/optimized-routines/string/aarch64/strnlen.S
+third_party/optimized-routines/string/aarch64/strrchr.S

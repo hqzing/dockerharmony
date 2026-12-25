@@ -29,7 +29,7 @@ Available tags
 | 7.0     | An image based on OpenHarmony 7.0 Release.                                                          | arm64                   |
 | 6.1     | An image based on OpenHarmony 6.1 Release.                                                          | arm64                   |
 | 6.0     | An image based on OpenHarmony 6.0 Release.                                                          | arm64                   |
-| main    | The mainline version, built using the latest build scripts from the main branch of this repository. | arm64, amd64            |
+| main    | The mainline version, built using the latest build scripts from the main branch of this repository. | arm64, amd64, riscv64, loong64 |
 
 ## Need more software?
 The OpenHarmony root filesystem (rootfs) is composed of three main components: [musl libc](https://musl.libc.org), [toybox](https://landley.net/toybox), and [mksh](https://github.com/MirBSD/mksh). Command-line utilities are provided by `toybox`, which offers only a minimal set of tools.
@@ -72,52 +72,46 @@ jobs:
     steps:
       - name: Setup node for actions
         run: |
-          curl -L -O https://github.com/hqzing/ohos-node/releases/download/v24.2.0/node-v24.2.0-openharmony-arm64.tar.gz
+          curl -L -O https://github.com/ohos-node/ohos-node/releases/download/v24.2.0/node-v24.2.0-openharmony-arm64.tar.gz
           mkdir /__e/node24/bin
           tar -zxf node-v24.2.0-openharmony-arm64.tar.gz -C /opt
           ln -s /opt/node-v24.2.0-openharmony-arm64/bin/node /__e/node24/bin/node
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       # Do your work...
 ```
 
 ## Build image from source
 
 Environment Requirements:
-- Ubuntu 22.04 amd64 (24.04 is not supported)
-- At least 300GB of available disk space (`build-components.sh` downloads and extracts 71GB of source archives)
-- A network environment that allows seamless access to GitHub (`build-curl.sh` needs to download source from GitHub)
+- Ubuntu 22.04 amd64 or newer
+- At least 10GB of available disk space for the toolchain and all four architectures
+- Network access to AtomGit, GitHub, repo.huaweicloud.com, and curl.se
 - Docker installed
 
 Install the dependencies:
 ```sh
 sudo apt update
-sudo apt install -y \
-    bison ccache default-jdk flex gcc-arm-linux-gnueabi gcc-arm-none-eabi \
-    genext2fs liblz4-tool libssl-dev libtinfo5 libtool mtd-utils mtools \
-    openssl patchelf pkg-config python-is-python3 ruby scons u-boot-tools \
-    unzip zip aria2 cmake autoconf git patch
+sudo apt install -y build-essential ca-certificates curl git patch patchelf perl pkg-config python3
 ```
 
 Build the image:
 ```sh
 git clone https://github.com/hqzing/dockerharmony.git
 cd dockerharmony
-# build the rootfs for both architectures (arm64 + amd64)
+# build the rootfs for all four architectures (arm64 + amd64 + riscv64 + loong64)
 ./build.sh
 
 # build a multi-architecture image
 DOCKER_BUILDKIT=1 docker buildx build \
-    --platform linux/arm64,linux/amd64 -t dockerharmony:main .
+    --platform linux/arm64,linux/amd64,linux/riscv64,linux/loong64 -t dockerharmony:main .
 ```
 
-The Dockerfile selects the rootfs by target platform (`rootfs-arm64` or `rootfs-amd64`), so a multi-platform build produces a manifest list without running anything under emulation.
+Since the build machine is amd64-based, containers for other architectures cannot run on it directly.
 
-Since the build machine is amd64-based, the arm64 container cannot run on it directly.
+If you want to run containers for other architectures on the build machine, you need to install QEMU and register the QEMU interpreters.
 
-If you want to run the arm64 container on the build machine, you need to install QEMU and register the executable types on the host OS.
-
-Use the `tonistiigi/binfmt` image to install QEMU and register the executable types on the host with a single command:
+You can use the `tonistiigi/binfmt` image to do this with a single command:
 
 ```sh
 docker run --privileged --rm tonistiigi/binfmt --install all
@@ -129,4 +123,4 @@ Now you can run arm64 containers on the amd64 host:
 docker run --name=ohos -itd --platform linux/arm64 dockerharmony:main
 ```
 
-Since software emulation is much slower than native arm64 hardware, this method is only suitable for quick verification, not for daily work.
+Running containers for other architectures through QEMU incurs significant performance overhead. This method is suitable only for quick verification, not for daily work.

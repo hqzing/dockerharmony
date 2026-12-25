@@ -1,0 +1,10 @@
+{
+  "device_rk3568": {
+    "path": "device/board/hihope/rk3568",
+    "name": "rockchip_products"
+  },
+  "product_dockerharmony_arm64": {
+    "path": "vendor/rockchip/dockerharmony_arm64",
+    "name": "product_dockerharmony_arm64"
+  }
+}

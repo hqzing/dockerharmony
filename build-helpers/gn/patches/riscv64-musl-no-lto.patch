@@ -1,0 +1,5 @@
+--- a/third_party/musl/BUILD.gn
++++ b/third_party/musl/BUILD.gn
+@@ -515 +515 @@
+-    musl_use_flto = true
++    musl_use_flto = target_cpu != "riscv64"

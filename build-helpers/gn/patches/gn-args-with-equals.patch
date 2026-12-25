@@ -1,0 +1,12 @@
+--- a/build/hb/resolver/build_args_resolver.py
++++ b/build/hb/resolver/build_args_resolver.py
+@@ -481,7 +481,7 @@
+         for gn_args in target_arg.arg_value:
+             try:
+                 gn_args_list = gn_args.split()
+                 for gn_arg in gn_args_list:
+-                    variable, value = gn_arg.split('=')
++                    variable, value = gn_arg.split('=', 1)
+                     if TypeCheckUtil.is_bool_type(value):
+                         if str(value).lower() == 'false':
+                             convert_value = False

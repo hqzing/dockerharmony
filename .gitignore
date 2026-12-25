@@ -1,24 +1,8 @@
-# OpenHarmony source code tarball and extracted tree
-code-v*-Release.tar.gz
-OpenHarmony-v*-Release/
-
-# Curl/openssl/zlib source tarballs downloaded by build-curl.sh
-curl-8.8.0.tar.gz
-openssl-3.0.9.tar.gz
-zlib-1.3.1.tar.gz
-ohos-sdk-windows_linux-public.tar.gz
-
-# Source trees extracted by build-curl.sh (cleaned up after build)
-curl-8.8.0/
-openssl-3.0.9/
-zlib-1.3.1/
-
-# Intermediate build artifacts
 .build/
-
-# curl build output
-curl-8.8.0-ohos-*/
-
-# Container rootfs assembled by build-rootfs.sh and its manifest
+__pycache__/
+*.pyc
+curl-*-ohos-*/
 rootfs-*/
 rootfs-*.manifest
+OpenHarmony-v*/
+code-v*-Release.tar.gz

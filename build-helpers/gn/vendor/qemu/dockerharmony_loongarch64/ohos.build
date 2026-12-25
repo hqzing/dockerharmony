@@ -1,0 +1,10 @@
+{
+  "subsystem": "product_dockerharmony_loongarch64",
+  "parts": {
+    "product_dockerharmony_loongarch64": {
+      "module_list": [
+        "//vendor/qemu/dockerharmony_loongarch64:dockerharmony_loongarch64"
+      ]
+    }
+  }
+}

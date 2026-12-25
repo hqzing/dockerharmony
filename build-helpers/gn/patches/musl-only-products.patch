@@ -1,0 +1,24 @@
+--- a/build/core/gn/BUILD.gn
++++ b/build/core/gn/BUILD.gn
+@@ -32,6 +32,22 @@ if (product_name == "ohos-sdk") {
+     deps = [ "//build_plugins/sdk:arkui_cross_sdk" ]
+   }
++} else if (product_name == "dockerharmony_arm64" ||
++           product_name == "dockerharmony_x86_64" ||
++           product_name == "dockerharmony_riscv64" ||
++           product_name == "dockerharmony_loongarch64") {
++  group("make_all") {
++    deps = [ "//build/common/musl:musl_install" ]
++  }
++
++  group("images") {
++  }
++
++  group("packages") {
++  }
++
++  group("make_inner_kits") {
++  }
+ } else {
+   group("make_all") {
+     deps = [

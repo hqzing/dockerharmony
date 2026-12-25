@@ -1,0 +1,39 @@
+{
+  "product_name": "dockerharmony_x86_64",
+  "type": "standard",
+  "version": "3.0",
+  "device_company": "qemu",
+  "board": "x86_64_virt",
+  "target_cpu": "x86_64",
+  "target_os": "ohos",
+  "enable_ramdisk": false,
+  "enable_absystem": false,
+  "support_jsapi": false,
+  "build_selinux": false,
+  "build_seccomp": false,
+  "device_build_path": "device/qemu/x86_64_virt/linux",
+  "subsystems": [
+    {
+      "subsystem": "device_x86_64_virt",
+      "components": [
+        { "component": "device_x86_64_virt", "features": [] },
+        { "component": "qemu_x86_64_linux_chipset", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "startup",
+      "components": [
+        { "component": "init", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "thirdparty",
+      "components": [
+        { "component": "bounds_checking_function", "features": [] },
+        { "component": "musl", "features": [] },
+        { "component": "optimized_routines", "features": [] },
+        { "component": "FreeBSD", "features": [] }
+      ]
+    }
+  ]
+}

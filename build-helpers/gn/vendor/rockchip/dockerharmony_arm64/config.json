@@ -1,0 +1,38 @@
+{
+  "product_name": "dockerharmony_arm64",
+  "type": "standard",
+  "version": "3.0",
+  "device_company": "rockchip",
+  "board": "rk3568",
+  "target_cpu": "arm64",
+  "target_os": "ohos",
+  "enable_ramdisk": false,
+  "enable_absystem": false,
+  "support_jsapi": false,
+  "build_selinux": false,
+  "build_seccomp": false,
+  "device_build_path": "device/board/hihope/rk3568",
+  "subsystems": [
+    {
+      "subsystem": "rockchip_products",
+      "components": [
+        { "component": "rockchip_products", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "startup",
+      "components": [
+        { "component": "init", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "thirdparty",
+      "components": [
+        { "component": "bounds_checking_function", "features": [] },
+        { "component": "musl", "features": [] },
+        { "component": "optimized_routines", "features": [] },
+        { "component": "FreeBSD", "features": [] }
+      ]
+    }
+  ]
+}

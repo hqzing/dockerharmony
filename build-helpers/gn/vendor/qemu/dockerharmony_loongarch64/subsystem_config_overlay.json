@@ -1,0 +1,10 @@
+{
+  "device_loongarch64_virt": {
+    "path": "device/qemu/loongarch64_virt",
+    "name": "device_loongarch64_virt"
+  },
+  "product_dockerharmony_loongarch64": {
+    "path": "vendor/qemu/dockerharmony_loongarch64",
+    "name": "product_dockerharmony_loongarch64"
+  }
+}

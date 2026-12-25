@@ -1,0 +1,10 @@
+{
+  "subsystem": "product_dockerharmony_arm64",
+  "parts": {
+    "product_dockerharmony_arm64": {
+      "module_list": [
+        "//vendor/rockchip/dockerharmony_arm64:dockerharmony_arm64"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+third_party/optimized-routines/math/cosf.c
+third_party/optimized-routines/math/math_errf.c
+third_party/optimized-routines/math/sincosf.c
+third_party/optimized-routines/math/sincosf_data.c
+third_party/optimized-routines/math/sinf.c

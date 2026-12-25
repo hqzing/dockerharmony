@@ -1,0 +1,10 @@
+{
+  "parts": {
+    "device_loongarch64_virt": {
+      "module_list": [
+        "//device/qemu/loongarch64_virt:loongarch64_virt"
+      ]
+    }
+  },
+  "subsystem": "device_loongarch64_virt"
+}

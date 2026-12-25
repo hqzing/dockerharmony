@@ -1,0 +1,23 @@
+--- a/third_party/musl/BUILD.gn
++++ b/third_party/musl/BUILD.gn
+@@ -499,9 +499,11 @@
+-  group("libctest") {
+-    testonly = true
+-    deps = [ "libc-test:musl_libc_test" ]
+-  }
+-
+-  group("benchmark-musl") {
+-    testonly = true
+-    deps = [ "Benchmark/musl:benchmark_musl_group" ]
+-  }
++  if (musl_unit_test_flag) {
++    group("libctest") {
++      testonly = true
++      deps = [ "libc-test:musl_libc_test" ]
++    }
++
++    group("benchmark-musl") {
++      testonly = true
++      deps = [ "Benchmark/musl:benchmark_musl_group" ]
++    }
++  }

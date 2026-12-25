@@ -29,12 +29,12 @@ docker exec -it ohos sh
 | 7.0    | 基于 OpenHarmony 7.0 Release 制作的镜像                                                      | arm64        |
 | 6.1    | 基于 OpenHarmony 6.1 Release 制作的镜像                                                      | arm64        |
 | 6.0    | 基于 OpenHarmony 6.0 Release 制作的镜像                                                      | arm64        |
-| main   | 主干版本，基于本仓库 main 分支的最新构建脚本进行构建                                         | arm64, amd64 |
+| main   | 主干版本，基于本仓库 main 分支的最新构建脚本进行构建                                         | arm64, amd64, riscv64, loong64 |
 
 ## 需要更多软件?
 OpenHarmony 的根文件系统（rootfs）主要由三个部分组成：[musl libc](https://musl.libc.org)、[toybox](https://landley.net/toybox) 和 [mksh](https://github.com/MirBSD/mksh)。命令行实用工具（Command-line utilities）由 `toybox` 提供，它只提供了很少量的命令。
 
-由于 OpenHarmony 目前还没有包管理器，所以我们没法通过一条命令去自动下载安装软件包，只能手动下载。
+由于 OpenHarmony 目前还没有包管理器，所以我们无法通过一条命令去自动下载安装软件包，只能手动下载。
 
 为了方便用户手动下载软件，容器镜像中预置了一个 `curl`。
 
@@ -72,50 +72,44 @@ jobs:
     steps:
       - name: Setup node for actions
         run: |
-          curl -L -O https://github.com/hqzing/ohos-node/releases/download/v24.2.0/node-v24.2.0-openharmony-arm64.tar.gz
+          curl -L -O https://github.com/ohos-node/ohos-node/releases/download/v24.2.0/node-v24.2.0-openharmony-arm64.tar.gz
           mkdir /__e/node24/bin
           tar -zxf node-v24.2.0-openharmony-arm64.tar.gz -C /opt
           ln -s /opt/node-v24.2.0-openharmony-arm64/bin/node /__e/node24/bin/node
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       # 编写你的业务
 ```
 
 ## 从源码构建镜像
 
 环境要求:
-- Ubuntu 22.04 amd64（不支持 24.04）
-- 至少 300GB 的可用磁盘空间（`build-components.sh` 会下载并解压 71GB 的源码包）
-- 一个通畅的网络环境，可以正常访问 GitHub（`build-curl.sh` 需要从 GitHub 下载源码）
+- Ubuntu 22.04 amd64 或更高版本
+- 至少 10GB 可用磁盘空间，用于工具链和四个架构的中间产物
+- 可以访问 AtomGit、GitHub、repo.huaweicloud.com 和 curl.se
 - 安装了 Docker
 
 安装依赖：
 ```sh
 sudo apt update
-sudo apt install -y \
-    bison ccache default-jdk flex gcc-arm-linux-gnueabi gcc-arm-none-eabi \
-    genext2fs liblz4-tool libssl-dev libtinfo5 libtool mtd-utils mtools \
-    openssl patchelf pkg-config python-is-python3 ruby scons u-boot-tools \
-    unzip zip aria2 cmake autoconf git patch
+sudo apt install -y build-essential ca-certificates curl git patch patchelf perl pkg-config python3
 ```
 
 构建镜像：
 ```sh
 git clone https://github.com/hqzing/dockerharmony.git
 cd dockerharmony
-# 一次构建两个架构的 rootfs（arm64 + amd64）
+# 一次构建四个架构的 rootfs（arm64 + amd64 + riscv64 + loong64）
 ./build.sh
 
 # 构建多架构镜像
 DOCKER_BUILDKIT=1 docker buildx build \
-    --platform linux/arm64,linux/amd64 -t dockerharmony:main .
+    --platform linux/arm64,linux/amd64,linux/riscv64,linux/loong64 -t dockerharmony:main .
 ```
 
-Dockerfile 会根据目标平台选择 `rootfs-arm64` 或 `rootfs-amd64`，因此多架构构建不需要 QEMU 执行任何指令就能生成 manifest list。
+由于构建机是 amd64 架构的，其他架构的容器不能直接在构建机上运行。
 
-由于构建机是 amd64 架构的，arm64 容器不能直接在构建机上运行。
-
-如果你想在构建机上运行 arm64 容器，你需要安装 QEMU 并注册 QEMU 解释器。
+如果你想在构建机上运行其他架构的容器，你需要安装 QEMU 并注册 QEMU 解释器。
 
 你可以使用 `tonistiigi/binfmt` 镜像，通过一条命令完成这件事：
 
@@ -129,4 +123,4 @@ docker run --privileged --rm tonistiigi/binfmt --install all
 docker run --name=ohos -itd --platform linux/arm64 dockerharmony:main
 ```
 
-由于软件模拟的速度远慢于原生 arm64 硬件，此方法仅适用于快速验证，不适用于日常工作。
+通过 QEMU 运行其他架构的容器会有明显的性能损耗，因此此方法仅适用于快速验证，不适用于日常工作。

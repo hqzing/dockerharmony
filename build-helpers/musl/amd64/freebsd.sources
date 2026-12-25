@@ -1,0 +1,8 @@
+third_party/FreeBSD/contrib/libexecinfo/unwind.c
+third_party/FreeBSD/contrib/tcp_wrappers/strcasecmp.c
+third_party/FreeBSD/lib/libc/gen/arc4random.c
+third_party/FreeBSD/lib/libc/gen/arc4random_uniform.c
+third_party/FreeBSD/lib/libc/stdlib/qsort.c
+third_party/FreeBSD/lib/libc/stdlib/strtoimax.c
+third_party/FreeBSD/lib/libc/stdlib/strtoul.c
+third_party/FreeBSD/lib/libc/stdlib/strtoumax.c

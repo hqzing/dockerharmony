@@ -1,0 +1,10 @@
+{
+  "device_riscv64_virt": {
+    "path": "device/qemu/riscv64_virt",
+    "name": "device_riscv64_virt"
+  },
+  "product_dockerharmony_riscv64": {
+    "path": "vendor/qemu/dockerharmony_riscv64",
+    "name": "product_dockerharmony_riscv64"
+  }
+}

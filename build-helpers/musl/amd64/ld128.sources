@@ -1,0 +1,13 @@
+third_party/FreeBSD/lib/msun/ld128/e_lgammal_r.c
+third_party/FreeBSD/lib/msun/ld128/e_powl.c
+third_party/FreeBSD/lib/msun/ld128/k_cosl.c
+third_party/FreeBSD/lib/msun/ld128/k_sinl.c
+third_party/FreeBSD/lib/msun/ld128/s_erfl.c
+third_party/FreeBSD/lib/msun/ld128/s_expl.c
+third_party/FreeBSD/lib/msun/ld128/s_logl.c
+third_party/FreeBSD/lib/msun/src/e_acoshl.c
+third_party/FreeBSD/lib/msun/src/e_coshl.c
+third_party/FreeBSD/lib/msun/src/e_lgammal.c
+third_party/FreeBSD/lib/msun/src/e_sinhl.c
+third_party/FreeBSD/lib/msun/src/s_asinhl.c
+third_party/FreeBSD/lib/msun/src/s_tanhl.c
