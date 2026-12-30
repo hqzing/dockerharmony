@@ -123,8 +123,8 @@ ln -s ../lib64 "${ROOTFS}/usr/lib64"
 chmod 700 "${ROOTFS}/root"
 
 # --- project stubs: NDK shims for programs that expect an OpenHarmony device ---
-# These MIT-licensed project stubs are compiled with the same toolchain and
-# musl sysroot as the rest of the image so they match its ABI.
+# These project stubs are compiled with the same toolchain and musl sysroot
+# as the rest of the image so they match its ABI.
 CLANG=${LLVM_BIN}/clang
 STUB_DIR=${WORKDIR}/.build/stubs/${ARCH}
 rm -rf "${STUB_DIR}"

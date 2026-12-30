@@ -173,6 +173,6 @@ git diff NOTICE.txt
 4. 在 `notice_marker()` 中添加对应的声明检查。
 5. 运行生成器并审查生成的文件索引。
 
-本项目原创的 NDK 桩库归属 `dockerharmony`，NOTICE 中包含根目录的 MIT 许可证正文。`internal` 只用于目录结构、`/etc/passwd`、`/etc/group` 等无需独立许可证声明的生成内容。
+本项目原创的 NDK 桩库归属 `dockerharmony`，NOTICE 中包含根目录的 Apache-2.0 许可证正文。`internal` 只用于目录结构、`/etc/passwd`、`/etc/group` 等无需独立许可证声明的生成内容。
 
 同一文件可以出现在多个组件下。例如 musl 加载器归属 musl、OpenBSD、FreeBSD、startup_init 和 LLVM，arm64 加载器还归属 optimized-routines。`/bin/curl` 只归属 curl，OpenSSL 和 zlib 各有独立的库文件；`libc++_shared.so`、`libc++.so` 以及静态链接到 musl 的 Compiler-RT/libunwind 统一归属 LLVM。

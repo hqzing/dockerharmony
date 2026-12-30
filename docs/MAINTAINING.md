@@ -173,6 +173,6 @@ When adding a component:
 4. Add its notice check in `notice_marker()`.
 5. Run the generator and review the generated file index.
 
-The original NDK stubs belong to `dockerharmony`, with the root MIT license included in NOTICE. `internal` is reserved for generated content that needs no independent license notice, such as directories, `/etc/passwd`, and `/etc/group`.
+The original NDK stubs belong to `dockerharmony`, with the root Apache-2.0 license included in NOTICE. `internal` is reserved for generated content that needs no independent license notice, such as directories, `/etc/passwd`, and `/etc/group`.
 
 A file can belong to more than one component. For example, the musl loader belongs to musl, OpenBSD, FreeBSD, startup_init, and LLVM; the arm64 loader also belongs to optimized-routines. `/bin/curl` belongs only to curl, while OpenSSL and zlib each have their own library files. `libc++_shared.so`, `libc++.so`, and the Compiler-RT/libunwind code statically linked into musl all belong to LLVM.
